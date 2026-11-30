@@ -1,33 +1,22 @@
 local M = {}
 
-M.clear_hl = function()
-	vim.cmd("hi clear")
-	vim.cmd("syntax reset")
-end
-
 ---@param highlights table <string, table>
 local function set_highlights(highlights)
-	for name, highlight in pairs(highlights) do
+  for name, highlight in pairs(highlights) do
     local setting = {}
-    if highlight.fg then
-      setting.ctermfg = highlight.fg.cterm
-      setting.fg = highlight.fg.hex
+    for key, value in pairs(highlight) do
+      -- Colors are { hex, cterm } objects, everything else is passed as is
+      if key == "fg" or key == "bg" then
+        setting[key] = value.hex
+        setting["cterm" .. key] = value.cterm
+      elseif key == "sp" then
+        setting.sp = value.hex
+      else
+        setting[key] = value
+      end
     end
-
-    if highlight.bg then
-      setting.ctermbg = highlight.bg.cterm
-      setting.bg = highlight.bg.hex
-    end
-    -- if highlight.sp then
-    --   setting.sp = highlight.sp.hex
-    -- end
-    setting.link = highlight.link
-    setting.bold = highlight.bold
-    setting.underline = highlight.underline
-    setting.reverse = highlight.reverse
-    setting.italic = highlight.italic
-		vim.api.nvim_set_hl(0, name, setting)
-	end
+    vim.api.nvim_set_hl(0, name, setting)
+  end
 end
 
 ---@param palette Palette
@@ -57,16 +46,11 @@ M.set_all = function(variant, config)
 	M.variant = variant
   vim.background = "dark"
   local palette = require("posterpole.colors").setup(variant)
-	local basic = require("posterpole.highlighs.basic")
-  local hls = require("posterpole.highlighs.init")
   vim.g.palette = palette
 
   set_terminal_colors(palette)
 
-	set_highlights(basic.setup(palette, config))
-	for _, highlighs in next, hls.plugins do
-		set_highlights(highlighs.setup(palette, config))
-	end
+  set_highlights(require("posterpole.groups").setup(palette))
   local custom_groups = config.custom_groups
   if custom_groups then
     set_highlights(config.custom_groups.posterpole)

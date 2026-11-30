@@ -1,5 +1,4 @@
 local config = require("posterpole.config").current
-local utils = require("posterpole.utils")
 
 local M = {}
 
@@ -11,7 +10,7 @@ function M.setup(variant)
   local variants = {
     posterpole = {
       -- main colors
-      comment = { cterm = 240, hex = "#4d4d4d" },
+      comment = { cterm = 240, hex = "#6a6360" },
       black = { cterm = 233, hex = "#302c2c" },
       special = { cterm = 144, hex = "#a8968a" },
       constant = { cterm = 137, hex = "#c7916b" },
@@ -31,7 +30,7 @@ function M.setup(variant)
 
       -- main bg colors
       bg = { cterm = 234, hex = "#141414" },
-      bgDim = { cterm = 236, hex = utils.blend("#101010", "#0e0f07", 0.05) },
+      bgDim = { cterm = 236, hex = "#0e0f07" },
       bgSurface = { cterm = 233, hex = "#161616" },
 
       --builtin term bright colors

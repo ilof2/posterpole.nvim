@@ -1,14 +1,15 @@
 local M = {}
 
 local setup_theme = function(config)
-  local variant = vim.g.colors_name
+  -- `hi clear` is expensive (it reloads all builtin groups). Skip it when no
+  -- colorscheme is loaded yet: highlights are already at their defaults then.
+  if vim.g.colors_name then
+    vim.cmd("hi clear") -- also unsets g:colors_name
+  end
 
-  local posterpole = require("posterpole.highlighs")
-  posterpole.clear_hl()
-  posterpole.set_all(variant, config)
+  require("posterpole.highlighs").set_all("posterpole", config)
 
-  -- :g.colors_name resets on clear_hl
-  vim.g.colors_name = variant
+  vim.g.colors_name = "posterpole"
 end
 
 vim.api.nvim_create_user_command("PosterpoleToggleBG", function()
