@@ -30,7 +30,7 @@ function M.setup(variant)
 
       -- main bg colors
       bg = { cterm = 234, hex = "#141414" },
-      bgDim = { cterm = 236, hex = "#0e0f07" },
+      bgDim = { cterm = 236, hex = "#191919" },
       bgSurface = { cterm = 233, hex = "#161616" },
 
       --builtin term bright colors
